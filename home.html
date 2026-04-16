@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Completo</title>
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(120deg,#4facfe,#00f2fe);
+}
+.container {
+    width: 300px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+input, button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+}
+button {
+    background: #4facfe;
+    color: white;
+    border: none;
+}
+.hidden { display: none; }
+.slider {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+.item {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: white;
+}
+.item.active { display: flex; }
+.nav {
+    display: flex;
+    justify-content: space-between;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="cadastroBox">
+<h2>Cadastro</h2>
+<input id="nome" placeholder="Nome">
+<input id="email" placeholder="Email">
+<input id="senha" type="password" placeholder="Senha">
+<button onclick="cadastrar()">Cadastrar</button>
+<p onclick="mostrarLogin()">Já tem conta? Login</p>
+</div>
+
+<div class="container hidden" id="loginBox">
+<h2>Login</h2>
+<input id="loginEmail" placeholder="Email">
+<input id="loginSenha" type="password" placeholder="Senha">
+<button onclick="login()">Entrar</button>
+</div>
+
+<div class="container hidden" id="appBox">
+<h2>Bem-vindo!</h2>
+
+<div class="slider">
+<div class="item active">1</div>
+<div class="item">2</div>
+<div class="item">3</div>
+</div>
+
+<div class="nav">
+<button onclick="prev()">◀</button>
+<button onclick="next()">▶</button>
+</div>
+
+<button onclick="logout()">Sair</button>
+</div>
+
+<script>
+function cadastrar() {
+    const nome = document.getElementById('nome').value;
+    const email = document.getElementById('email').value;
+    const senha = document.getElementById('senha').value;
+
+    const user = { nome, email, senha };
+    localStorage.setItem('user', JSON.stringify(user));
+
+    alert('Cadastrado!');
+    mostrarLogin();
+}
+
+function mostrarLogin() {
+    cadastroBox.classList.add('hidden');
+    loginBox.classList.remove('hidden');
+}
+
+function login() {
+    const email = document.getElementById('loginEmail').value;
+    const senha = document.getElementById('loginSenha').value;
+
+    const user = JSON.parse(localStorage.getItem('user'));
+
+    if (user && user.email === email && user.senha === senha) {
+        loginBox.classList.add('hidden');
+        appBox.classList.remove('hidden');
+    } else {
+        alert('Erro no login');
+    }
+}
+
+function logout() {
+    appBox.classList.add('hidden');
+    loginBox.classList.remove('hidden');
+}
+
+let index = 0;
+const items = document.querySelectorAll('.item');
+
+function showSlide() {
+    items.forEach((item,i)=>{
+        item.classList.remove('active');
+        if(i === index) item.classList.add('active');
+    });
+}
+
+function next() {
+    index++;
+    if(index >= items.length) index = 0;
+    showSlide();
+}
+
+function prev() {
+    index--;
+    if(index < 0) index = items.length - 1;
+    showSlide();
+}
+</script>
+
+</body>
+</html>
